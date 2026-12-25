@@ -1,0 +1,2 @@
+# Optional: interactive login in a dedicated profile
+playwright>=1.58,<2

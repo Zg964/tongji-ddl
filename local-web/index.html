@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Canvas 作业看板 · 本机版</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="workbench">
+    <header class="masthead">
+      <div class="board-heading">
+        <h1>作业看板</h1>
+        <p id="sync-time">正在读取本机缓存…</p>
+      </div>
+      <nav aria-label="看板操作">
+        <button id="add-manual" type="button">添加事项</button>
+        <button id="appearance-button" type="button">背景与配色</button>
+        <button id="demo-button" type="button">试用示例</button>
+        <a id="open-canvas" class="button" target="_blank" rel="noopener noreferrer">打开 Canvas ↗</a>
+        <button class="primary" id="sync-button" type="button">同步作业</button>
+      </nav>
+    </header>
+
+    <section class="metrics" aria-label="作业概览">
+      <div class="metric"><span>待处理</span><strong id="metric-pending">—</strong></div>
+      <div class="metric urgent"><span>临期 / 逾期</span><strong id="metric-urgent">—</strong></div>
+      <div class="metric announcement"><span>公告截止</span><strong id="metric-announcement">—</strong></div>
+      <div class="metric"><span>已完成 / 已提交</span><strong id="metric-done">—</strong></div>
+    </section>
+
+    <div class="notice" id="notice" hidden>
+      <span id="notice-text" role="status"></span>
+      <button class="primary" id="login-button" type="button" hidden>登录 Canvas</button>
+      <button id="return-button" type="button" hidden>返回本机作业</button>
+    </div>
+
+    <section class="filter-panel" aria-label="作业筛选">
+      <div class="filters" role="group" aria-label="状态">
+        <button type="button" data-filter="pending" aria-pressed="true">待处理</button>
+        <button type="button" data-filter="announcement" aria-pressed="false">公告</button>
+        <button type="button" data-filter="undated" aria-pressed="false">无截止日期</button>
+        <button type="button" data-filter="done" aria-pressed="false">已完成 / 已提交</button>
+      </div>
+      <label class="course-picker">课程
+        <select id="course-select"><option value="">全部课程</option></select>
+      </label>
+    </section>
+
+    <section id="task-grid" class="cards" aria-label="作业列表"></section>
+    <section id="empty" class="empty" hidden>
+      <h2 id="empty-title">把作业截止时间放到一处</h2>
+      <p id="empty-text">连接 Canvas 后，作业和公告截止时间会显示在这里。</p>
+      <button id="empty-sync" class="primary" type="button">同步作业</button>
+      <button id="empty-demo" type="button">查看示例</button>
+    </section>
+
+    <footer>
+      <span id="courses-checked"></span>
+      <span>本机看板</span>
+    </footer>
+  </main>
+
+  <dialog id="manual-dialog" aria-labelledby="manual-title">
+    <form id="manual-form">
+      <h2 id="manual-title">添加事项</h2>
+      <div class="manual-fields">
+        <label>事项名称 <input name="name" required maxlength="120"></label>
+        <label>课程或分类 <input name="course" maxlength="120"></label>
+        <label>截止时间（北京时间） <input name="due_at" type="datetime-local"></label>
+        <label>说明 <textarea name="body" rows="4" maxlength="4000"></textarea></label>
+      </div>
+      <p id="manual-message" role="status"></p>
+      <div class="dialog-actions"><button id="cancel-manual" type="button">取消</button><button class="primary" type="submit">保存</button></div>
+    </form>
+  </dialog>
+  <dialog id="appearance" aria-labelledby="appearance-title">
+    <form id="appearance-form">
+      <h2 id="appearance-title">背景与配色</h2>
+      <div class="presets">
+        <button type="button" data-preset="light">浅色</button>
+        <button type="button" data-preset="dark">深色</button>
+      </div>
+      <div class="swatches">
+        <label>窗口背景 <input name="Background" type="color"></label>
+        <label>卡片和页头 <input name="Surface" type="color"></label>
+        <label>文字颜色 <input name="Text" type="color"></label>
+        <label>强调色 <input name="Accent" type="color"></label>
+      </div>
+      <div class="picture">
+        <label for="background-input">背景图片</label>
+        <input id="background-input" type="file" accept="image/jpeg,image/png,image/webp">
+        <p id="picture-status"></p>
+        <button id="remove-background" type="button">恢复纯色背景</button>
+      </div>
+      <p id="appearance-message" role="status"></p>
+      <div class="dialog-actions">
+        <button id="cancel-appearance" type="button">取消</button>
+        <button class="primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
